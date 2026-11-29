@@ -81,7 +81,7 @@ func (d *dataFunctionCall) handleRequest(ctx context.Context, g util.ModelGetter
 
 			c.WriteString("(")
 			if !m.Caller.IsNull() {
-				c.WriteString(fmt.Sprintf("%s.", util.RawString(m.Caller)))
+				fmt.Fprintf(c, "%s.", util.RawString(m.Caller))
 			}
 			c.WriteString(util.RawString(m.Function))
 			c.WriteString(")")

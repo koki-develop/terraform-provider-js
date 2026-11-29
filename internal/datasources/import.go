@@ -74,7 +74,7 @@ func (d *dataImport) Read(ctx context.Context, req datasource.ReadRequest, resp 
 			}
 			c.WriteString(util.RawString(m.As))
 
-			c.WriteString(fmt.Sprintf(" from %q", util.RawString(m.From)))
+			fmt.Fprintf(c, " from %q", util.RawString(m.From))
 
 			m.ID = util.Raw(m.As)
 			m.Statement = util.Raw(types.StringValue(c.String()))

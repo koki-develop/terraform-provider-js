@@ -79,7 +79,7 @@ func StringifyValue(v attr.Value) string {
 			} else {
 				c.WriteString(",")
 			}
-			c.WriteString(fmt.Sprintf("%q", k))
+			fmt.Fprintf(c, "%q", k)
 			c.WriteString(":")
 			c.WriteString(StringifyValue(v))
 		}
